@@ -46,7 +46,7 @@ export function setupTutors() {
             </div>
           </div>
 
-          <!-- Tutor 4: Kalu Gift -->
+          <!-- Tutor 3: Kalu Gift -->
           <div class="tutor-card">
             <div class="tutor-image">
               <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500" alt="Kalu Gift">
@@ -59,6 +59,16 @@ export function setupTutors() {
               <div class="tutor-social">
                 <a href="#"><i class="fab fa-linkedin"></i></a>
               </div>
+            </div>
+          </div>
+
+          <div class="tutor-card">
+            <div class="tutor-image">
+              <img src="/Tutor4.jpg" alt="Miss Iyanuoluwa Awomeju">
+            </div>
+            <div class="tutor-info">
+              <span class="tutor-badge">Virtual Administrative Assistant</span>
+              <h3>Miss Iyanuoluwa Awomeju</h3>
             </div>
           </div>
 

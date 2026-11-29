@@ -2335,3 +2335,83 @@ body {
   .form-grid { grid-template-columns: 1fr; }
   .contact-trust-sidebar { position: static; }
 }
+/* Small-screen layout */
+.hamburger { border: 0; background: transparent; }
+@media (max-width: 992px) {
+  .tutor-slider {
+    gap: 16px;
+    padding: 12px 0 20px;
+    scroll-padding-inline: 0;
+  }
+  .tutor-card {
+    flex: 0 0 min(82%, 360px);
+    min-width: 0;
+    scroll-snap-align: start;
+    filter: none;
+    opacity: 1;
+    transform: none;
+  }
+  .tutor-image { flex: none; aspect-ratio: 4 / 5; }
+  .tutor-info { padding: 20px; }
+  .review-card { opacity: 1; transform: none; }
+}
+@media (max-width: 600px) {
+  .container { padding-inline: 20px; }
+  .logo a { min-width: 0; }
+  .logo img { height: 40px; }
+  .tutors-section, .reviews-section, .contact-section { padding-block: 60px; }
+  .tutor-card { flex-basis: 88%; }
+  .tutor-badge { font-size: 0.75rem; letter-spacing: 0.08em; }
+  .tutor-info h3 { overflow-wrap: anywhere; }
+  .contact-method-group { flex-wrap: wrap; gap: 10px; }
+  .contact-container, .form-grid, .course-market-grid { min-width: 0; }
+  .trust-card { padding: 28px; }
+  .phone-link { overflow-wrap: anywhere; }
+  .dash-content, .admin-main, .ins-main { min-width: 0; padding-inline: 20px; }
+  .ins-stats { grid-template-columns: 1fr; }
+  .resource-upload-form { padding: 20px; }
+}
+
+/* Admissions form controls */
+.contact-note { color: #64748b; margin-bottom: 24px; }
+.contact-form-wrapper .form-grid { gap: 0 20px; }
+.contact-form-wrapper .input-wrapper select,
+.contact-form-wrapper textarea {
+  width: 100%;
+  min-width: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background-color: #f1f5f9;
+  color: var(--dark-bg);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+.contact-form-wrapper .input-wrapper select {
+  appearance: none;
+  min-height: 56px;
+  padding: 14px 40px 14px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364758b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+.contact-form-wrapper textarea { padding: 14px 16px; min-height: 120px; resize: vertical; }
+.contact-form-wrapper .input-wrapper i { pointer-events: none; }
+.contact-form-wrapper .input-wrapper select:focus,
+.contact-form-wrapper textarea:focus {
+  outline: none;
+  background-color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+.contact-form-wrapper .auth-input-group .radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.radio-label span { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 600px) {
+  .contact-form-wrapper { padding: 24px; }
+  .contact-form-wrapper .contact-method-group { align-items: stretch; }
+}

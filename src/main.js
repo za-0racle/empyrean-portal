@@ -1,90 +1,70 @@
+﻿import React, { useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
 import './styles/style.css'
-import { setupNavbar } from './components/Navbar.js'
-import { setupHero } from './components/Hero.js'
-import { setupPrograms } from './components/Programs.js'
-import { setupTutors } from './components/Tutors.js'
-import { setupFooter } from './components/Footer.js' 
-import { setupWhatsApp } from './components/WhatsApp.js'
-import { setupDashboard } from './components/Dashboard.js'
-import { setupAdmin } from './components/Admin.js'
-import { setupCatalog } from './components/Catalog.js'
-import { setupInstructor } from './components/Instructor.js'
-import { setupSignup } from './components/Signup.js'
-import { setupLogin } from './components/Login.js'
-import { setupReviews } from './components/Reviews.js'
-import { setupContact } from './components/Contact.js'
 import { supabase } from './lib/supabase.js'
+import Navbar from './components/Navbar.jsx'
+import Footer from './components/Footer.jsx'
+import Hero from './components/Hero.jsx'
+import Programs from './components/Programs.jsx'
+import Tutors from './components/Tutors.jsx'
+import Reviews from './components/Reviews.jsx'
+import Contact from './components/Contact.jsx'
+import Signup from './components/Signup.jsx'
+import Login from './components/Login.jsx'
+import Catalog from './components/Catalog.jsx'
+import Dashboard from './components/Dashboard.jsx'
+import Instructor from './components/Instructor.jsx'
+import Admin from './components/Admin.jsx'
 
-async function router() {
-  const path = window.location.pathname;
-  const appSlot = document.getElementById('app');
-  if (!appSlot) return;
+function App() {
+  const [user, setUser] = useState(null)
+  const [role, setRole] = useState('guest')
+  const [authReady, setAuthReady] = useState(false)
 
-  // STEP 1: Draw the Shell immediately (Guest state)
-  // This prevents the blank white screen
-  if (!path.includes('classroom')) {
-    setupNavbar(null); 
-    setupFooter();
-  }
-  setupWhatsApp();
-
-  // STEP 2: Fetch Auth in background
-  const { data: { user } } = await supabase.auth.getUser();
-  
-  let userRole = 'guest';
-  if (user) {
-    // We use .maybeSingle() instead of .single() to prevent crashing if profile is missing
-    const { data: profile, error } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', user.id)
-      .maybeSingle(); 
-
-    if (error) {
-      console.warn("Profile fetch error:", error.message);
+  useEffect(() => {
+    let active = true
+    async function updateUser(nextUser) {
+      let nextRole = 'guest'
+      if (nextUser) {
+        const { data, error } = await supabase.from('profiles').select('role').eq('id', nextUser.id).maybeSingle()
+        if (error) console.warn('Profile fetch error:', error.message)
+        nextRole = data?.role || 'student'
+      }
+      if (active) {
+        setUser(nextUser)
+        setRole(nextRole)
+        setAuthReady(true)
+      }
     }
+    supabase.auth.getUser().then(({ data: { user: currentUser } }) => updateUser(currentUser)).catch(error => {
+      console.warn('Authentication error:', error)
+      if (active) setAuthReady(true)
+    })
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      // Defer the profile query until after the auth callback has returned.
+      setTimeout(() => { if (active) updateUser(session?.user || null) }, 0)
+    })
+    return () => { active = false; subscription.unsubscribe() }
+  }, [])
 
-    // Default to 'student' if no profile is found yet
-    userRole = profile?.role || 'student';
-    setupNavbar(user);
+  const path = window.location.pathname
+  let page = null
+  if (authReady) {
+    if (path.includes('signup')) page = React.createElement(Signup)
+    else if (path.includes('login')) page = React.createElement(Login)
+    else if (path.includes('catalog')) page = React.createElement(Catalog)
+    else if (path.includes('dashboard')) page = React.createElement(role === 'instructor' ? Instructor : role === 'admin' ? Admin : Dashboard)
+    else page = React.createElement(React.Fragment, null, ...[Hero, Programs, Tutors, Reviews, Contact].map(Component => React.createElement(Component, { key: Component.name })))
   }
-
-  // STEP 3: Clear and Render the correct page
-if (appSlot) {
-  appSlot.innerHTML = ''; 
-  appSlot.className = ''; // <--- ADD THIS: This removes "Hero" classes from the previous page
-} 
-
-  if (path.includes('signup')) {
-    setupSignup();
-  } 
-  else if (path.includes('login')) {
-    setupLogin();
-  } 
-  else if (path.includes('catalog')) {
-    setupCatalog();
-  }
-  else if (path.includes('dashboard')) {
-    if (userRole === 'instructor') setupInstructor();
-    else if (userRole === 'admin') setupAdmin();
-    else setupDashboard();
-  } 
-  else {
-    setupHero();
-    setupPrograms();
-    setupTutors();
-    setupReviews();
-    setupContact();
-  }
+  return React.createElement(React.Fragment, null,
+    React.createElement(Navbar, { user }),
+    React.createElement('main', { id: 'app' }, page),
+    React.createElement(Footer),
+    React.createElement('a', { href: 'https://wa.me/447781504529', className: 'whatsapp-float', target: '_blank', rel: 'noopener noreferrer' },
+      React.createElement('div', { className: 'wa-content' },
+        React.createElement('span', { className: 'wa-text' }, 'Chat with an Expert'),
+        React.createElement('i', { className: 'fab fa-whatsapp' })))
+  )
 }
 
-router();
-
-// This listens for any Auth change (Login, Logout, Sign Up)
-supabase.auth.onAuthStateChange((event, session) => {
-  console.log("Auth Event Triggered:", event);
-  if (event === 'SIGNED_OUT') {
-    // If they sign out, wipe the app slot and go home
-    router(); 
-  }
-});
+createRoot(document.getElementById('root')).render(React.createElement(App))
