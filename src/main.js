@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/style.css'
 import { supabase } from './lib/supabase.js'
@@ -15,6 +15,7 @@ import Catalog from './components/Catalog.jsx'
 import Dashboard from './components/Dashboard.jsx'
 import Instructor from './components/Instructor.jsx'
 import Admin from './components/Admin.jsx'
+import Account from './components/Account.jsx'
 
 function App() {
   const [user, setUser] = useState(null)
@@ -23,25 +24,19 @@ function App() {
 
   useEffect(() => {
     let active = true
+    let latest = 0
     async function updateUser(nextUser) {
+      const request = ++latest
+      setAuthReady(false)
       let nextRole = 'guest'
       if (nextUser) {
         const { data, error } = await supabase.from('profiles').select('role').eq('id', nextUser.id).maybeSingle()
         if (error) console.warn('Profile fetch error:', error.message)
         nextRole = data?.role || 'student'
       }
-      if (active) {
-        setUser(nextUser)
-        setRole(nextRole)
-        setAuthReady(true)
-      }
+      if (active && request === latest) { setUser(nextUser); setRole(nextRole); setAuthReady(true) }
     }
-    supabase.auth.getUser().then(({ data: { user: currentUser } }) => updateUser(currentUser)).catch(error => {
-      console.warn('Authentication error:', error)
-      if (active) setAuthReady(true)
-    })
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      // Defer the profile query until after the auth callback has returned.
       setTimeout(() => { if (active) updateUser(session?.user || null) }, 0)
     })
     return () => { active = false; subscription.unsubscribe() }
@@ -50,10 +45,12 @@ function App() {
   const path = window.location.pathname
   let page = null
   if (authReady) {
-    if (path.includes('signup')) page = React.createElement(Signup)
+    if (new URLSearchParams(window.location.search).has('reset')) page = React.createElement(Account, { user, recovery: true })
+    else if (new URLSearchParams(window.location.search).has('account')) page = React.createElement(Account, { user })
+    else if (path.includes('signup')) page = React.createElement(Signup)
     else if (path.includes('login')) page = React.createElement(Login)
     else if (path.includes('catalog')) page = React.createElement(Catalog)
-    else if (path.includes('dashboard')) page = React.createElement(role === 'instructor' ? Instructor : role === 'admin' ? Admin : Dashboard)
+    else if (path.includes('dashboard') || path.includes('instructor') || path.includes('admin')) page = user ? React.createElement(role === 'instructor' ? Instructor : role === 'admin' ? Admin : Dashboard, { user }) : React.createElement(Login)
     else page = React.createElement(React.Fragment, null, ...[Hero, Programs, Tutors, Reviews, Contact].map(Component => React.createElement(Component, { key: Component.name })))
   }
   return React.createElement(React.Fragment, null,

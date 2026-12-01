@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
-export default function Instructor() {
+export default function Instructor({ user }) {
  const [courses, setCourses] = useState([])
  const [loading, setLoading] = useState(true)
  const [busy, setBusy] = useState(false)
- useEffect(() => { let active = true; supabase.from('courses').select('id, title').then(({ data, error }) => { if (active) { if (error) console.warn(error.message); setCourses(data || []); setLoading(false) } }); return () => { active = false } }, [])
+ useEffect(() => { let active = true; supabase.from('courses').select('id, title').eq('instructor_id', user.id).then(({ data, error }) => { if (active) { if (error) console.warn(error.message); setCourses(data || []); setLoading(false) } }); return () => { active = false } }, [user.id])
  async function submit(e) { e.preventDefault(); const form = e.currentTarget; const values = new FormData(form); setBusy(true); const { error } = await supabase.from('resources').insert([{ title: values.get('title'), url: values.get('url'), type: values.get('type'), course_id: values.get('course') }]); setBusy(false); if (error) alert('Error publishing: ' + error.message); else { alert('Success! The material has been published.'); form.reset() } }
  async function logout() { const { error } = await supabase.auth.signOut(); if (error) alert(error.message); else window.location.href = '/login.html' }
  return (
@@ -49,7 +49,7 @@ export default function Instructor() {
           
           <section className="ins-section">
             <h3><i className="fas fa-upload"></i> Quick Resource Upload</h3>
-            <p style={{ marginBottom: '20px', color: '#64748b', fontSize: '0.9rem' }}>Upload lesson links, PDFs, or assignments directly to students.</p>
+            <p style={{ marginBottom: '20px', color: '#64748b', fontSize: '0.9rem' }}>Publish links and materials to students enrolled in your courses.</p>
             
             <form id="resource-form" onSubmit={submit} className="resource-upload-form">
               <div className="auth-input-group">

@@ -4,7 +4,7 @@ export default function Contact() {
    const data = new FormData(e.currentTarget)
    const message = `Hello, I would like to enquire about Empyrean.\n\nName: ${data.get('name')}\nEmail: ${data.get('email')}\nLocation: ${data.get('location')}\nProgram: ${data.get('program')}\n\nLearning goals: ${data.get('message') || 'Not provided'}`
    const destination = data.get('contact_method') === 'Email'
-     ? `mailto:admin@empyreanedu.com?subject=${encodeURIComponent('Admissions inquiry')}&body=${encodeURIComponent(message)}`
+     ? `mailto:hello@empyreanglobalacademy.com?subject=${encodeURIComponent('Admissions inquiry')}&body=${encodeURIComponent(message)}`
      : `https://wa.me/447781504529?text=${encodeURIComponent(message)}`
    window.location.href = destination
  }

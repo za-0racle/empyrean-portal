@@ -13,7 +13,7 @@ export default function Footer() {
             </div>
             <p className="footer-motto">"Sic Parvis Magna"<br />Greatness from small beginnings.</p>
             <div className="footer-contact-main">
-              <a href="mailto:admin@empyreanedu.com"><i className="fas fa-envelope"></i> admin@empyreanedu.com</a>
+              <a href="mailto:hello@empyreanglobalacademy.com"><i className="fas fa-envelope"></i> hello@empyreanglobalacademy.com</a>
               <a href="tel:+2348106035676"><i className="fas fa-phone"></i> +234 810 603 5676</a>
             </div>
           </div>

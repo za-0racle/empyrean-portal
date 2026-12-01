@@ -2415,3 +2415,4 @@ body {
   .contact-form-wrapper { padding: 24px; }
   .contact-form-wrapper .contact-method-group { align-items: stretch; }
 }
+.auth-message { margin: 0 0 16px; color: #7f1d1d; overflow-wrap: anywhere; }
