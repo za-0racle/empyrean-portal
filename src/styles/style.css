@@ -2416,3 +2416,16 @@ body {
   .contact-form-wrapper .contact-method-group { align-items: stretch; }
 }
 .auth-message { margin: 0 0 16px; color: #7f1d1d; overflow-wrap: anywhere; }
+
+/* Shared keyboard focus treatment */
+:focus-visible { outline: 3px solid #2456a6; outline-offset: 3px; }
+
+/* Shared portal foundation */
+:root { --portal-surface: #fff; --portal-border: #dce3ec; --portal-space: 1rem; }
+.portal-layout { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: var(--portal-space); padding: var(--portal-space); }
+.portal-sidebar, .portal-content { min-width: 0; background: var(--portal-surface); border: 1px solid var(--portal-border); border-radius: 8px; padding: var(--portal-space); }
+.portal-nav { display: flex; flex-direction: column; gap: .75rem; }
+.portal-nav button { text-align: left; cursor: pointer; }
+.portal-menu-toggle { display: none; }
+.portal-header { margin-bottom: var(--portal-space); }
+@media (max-width: 768px) { .portal-layout { grid-template-columns: 1fr; } .portal-menu-toggle { display: block; } .portal-nav { display: none; padding-top: var(--portal-space); } .portal-nav.is-open { display: flex; } }
