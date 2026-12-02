@@ -15,6 +15,7 @@ export default function Instructor({ user }) {
     <PortalLayout role="instructor" title="Tutor Command Center"><div className="ins-main">
 
 
+        <p className="sample-notice">Illustrative overview data; not live institutional records.</p>
         <div className="ins-stats">
           <div className="ins-stat-card">
             <span className="label">Total Students</span>

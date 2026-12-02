@@ -3,9 +3,9 @@
    1. GLOBAL FOUNDATION
    ========================================= */
 :root {
-  --primary: #4f46e5;
-  --primary-vibrant: #6366f1;
-  --gold: #f59e0b;
+  --primary: var(--brand-blue);
+  --primary-vibrant: var(--brand-blue);
+  --gold: var(--brand-gold);
   --dark-bg: #020617;
   --text-white: #ffffff;
   --text-gray: #94a3b8;
@@ -16,16 +16,17 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'Poppins', 'Open Sans', sans-serif;
+  font-family: var(--font-body);
   background-color: #ffffff;
   color: var(--dark-bg);
   line-height: 1.6;
 }
 
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 25px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-inline: clamp(16px, 2vw, 32px);
 }
 
 
@@ -74,7 +75,7 @@ body {
 
 .brand-sub { 
   font-size: 0.7rem; 
-  color: #4f46e5; 
+  color: var(--brand-blue);
   font-weight: 700; 
   text-transform: uppercase;
 }
@@ -96,7 +97,7 @@ body {
 }
 
 .portal-btn {
-  background: #4f46e5 !important;
+  background: var(--brand-blue);
   color: #ffffff !important;
   padding: 10px 22px;
   border-radius: 50px;
@@ -127,7 +128,7 @@ body {
   border: 1px solid rgba(239, 68, 68, 0.2);
   padding: 8px 18px;
   border-radius: 50px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.85rem;
   cursor: pointer;
@@ -147,7 +148,7 @@ body {
   .hamburger { display: flex; }
 
   /* Hamburger animates to "X" and turns Gold */
-  .hamburger.is-active .bar { background-color: #f59e0b !important; }
+  .hamburger.is-active .bar { background-color: var(--brand-gold); }
   .hamburger.is-active .bar:nth-child(2) { opacity: 0; }
   .hamburger.is-active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
   .hamburger.is-active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
@@ -203,16 +204,16 @@ body {
 .footer {
   background: var(--dark-bg);
   color: var(--text-white);
-  padding: 80px 0 0;
-  margin-top: 100px;
+  padding: 64px 0 0;
+  margin-top: 0;
   border-top: 1px solid var(--glass);
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 0.8fr; /* Classic balanced layout */
-  gap: 50px;
-  padding-bottom: 60px;
+  gap: 32px;
+  padding-bottom: 40px;
 }
 
 /* Brand Styling */
@@ -223,12 +224,13 @@ body {
   margin-bottom: 20px;
 }
 
-.footer-logo img { height: 40px; }
+.footer-logo .brand-mark { display: block; flex: 0 0 64px; width: 64px; }
+.footer-logo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 
 .brand-name-foot {
   font-size: 1.3rem;
-  font-weight: 900;
-  letter-spacing: 2px;
+  font-weight: 700;
+  letter-spacing: 0;
   color: var(--text-white);
 }
 
@@ -254,9 +256,9 @@ body {
 .footer-title {
   font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 3px;
-  color: var(--gold);
-  margin-bottom: 35px;
+  letter-spacing: .04em;
+  color: #e6d59b;
+  margin-bottom: 18px;
   font-weight: 800;
 }
 
@@ -378,13 +380,13 @@ body {
 .wa-content {
   background: #25d366;
   color: white;
-  padding: 12px 28px;
+  padding: 10px 16px;
   border-radius: 50px;
   display: flex;
   align-items: center;
   gap: 12px;
   box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
-  animation: wa-pulse 2s infinite;
+  animation: none;
   transition: all 0.3s ease;
 }
 
@@ -441,7 +443,7 @@ body {
    ========================================= */
 .hero {
   position: relative;
-  min-height: 85vh; /* Optimal height for all screens */
+  min-height: 560px; /* Optimal height for all screens */
   width: 100%;
   display: flex;
   align-items: center;
@@ -469,7 +471,7 @@ body {
 }
 
 .hero-content {
-  max-width: 850px;
+  max-width: 680px;
   animation: heroFadeIn 1s ease-out;
 }
 
@@ -477,14 +479,14 @@ body {
 .motto-badge {
   display: inline-block;
   padding: 8px 20px;
-  background: var(--gold);
-  color: #000;
+  background: transparent;
+  color: #fff;
   border-radius: 4px;
   font-size: 0.75rem;
   letter-spacing: 3px;
   font-weight: 800;
   margin-bottom: 25px;
-  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+  box-shadow: none;
 }
 
 /* Responsive Typography (Global Standard) */
@@ -498,10 +500,8 @@ body {
 
 .hero-title .highlight {
   color: var(--gold);
-  background: linear-gradient(to right, #f59e0b, #fbbf24);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
 }
 
 .hero-description {
@@ -544,7 +544,7 @@ body {
 .btn-hero-primary:hover {
   transform: translateY(-5px);
   box-shadow: 0 15px 30px rgba(79, 70, 229, 0.5);
-  background: #6366f1;
+  background: var(--brand-blue);
 }
 
 .btn-hero-secondary:hover {
@@ -594,21 +594,21 @@ body {
    6. SPECIALIZED PROGRAMS GRID
    ========================================= */
 .programs-section {
-  padding: 100px 0;
+  padding: 80px 0;
   background: #ffffff;
 }
 
 .section-header {
   text-align: center;
-  margin-bottom: 70px;
+  margin-bottom: 40px;
   max-width: 700px;
   margin-left: auto;
   margin-right: auto;
 }
 
 .subtitle {
-  color: var(--gold);
-  font-weight: 800;
+  color: #1e40af;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 2px;
   font-size: 0.8rem;
@@ -633,8 +633,8 @@ body {
 /* The Card Base */
 .program-card {
   background: #ffffff;
-  padding: 45px 35px;
-  border-radius: 24px;
+  padding: 28px;
+  border-radius: 16px;
   border: 1px solid #f1f5f9;
   box-shadow: 0 10px 30px rgba(2, 6, 23, 0.03);
   transition: var(--transition);
@@ -659,8 +659,8 @@ body {
 
 /* Card Icons with Gradient */
 .card-icon {
-  font-size: 2.8rem;
-  margin-bottom: 25px;
+  font-size: 2rem;
+  margin-bottom: 16px;
   background: linear-gradient(135deg, var(--primary), var(--primary-vibrant));
   -webkit-background-clip: text;
   background-clip: text;
@@ -773,7 +773,7 @@ body {
 .tutor-image {
   width: 100%;
   height: auto; 
-  aspect-ratio: 4 / 5; /* Professional portrait ratio like LinkedIn/Oxford */
+  aspect-ratio: 4 / 3; /* Professional portrait ratio like LinkedIn/Oxford */
   background-color: #f1f5f9; /* Fallback color in case image loads slow */
   overflow: hidden;
 }
@@ -808,7 +808,7 @@ body {
   color: var(--dark-bg); 
 }
 .specialty { 
-  color: var(--gold); 
+  color: #1e40af;
   font-weight: 700; 
   margin-bottom: 12px; 
   font-size: 0.85rem; 
@@ -982,7 +982,7 @@ body {
 .auth-card {
   background: #ffffff;
   padding: 50px 40px;
-  border-radius: 24px;
+  border-radius: 16px;
   width: 100%;
   max-width: 460px; /* Standard Global size for Portals */
   box-shadow: 0 20px 50px rgba(2, 6, 23, 0.1); /* Deep soft shadow */
@@ -1550,7 +1550,7 @@ body {
 .admin-table-section {
   background: white;
   padding: 35px;
-  border-radius: 24px;
+  border-radius: 16px;
   border: 1px solid #e2e8f0;
 }
 
@@ -1715,7 +1715,7 @@ body {
 .ins-stat-card {
   background: white;
   padding: 30px;
-  border-radius: 24px;
+  border-radius: 16px;
   border: 1px solid #e2e8f0;
   box-shadow: 0 4px 20px rgba(0,0,0,0.02);
 }
@@ -1737,7 +1737,7 @@ body {
 .ins-section {
   background: white;
   padding: 35px;
-  border-radius: 24px;
+  border-radius: 16px;
   border: 1px solid #e2e8f0;
 }
 
@@ -1842,7 +1842,7 @@ body {
 .filter-container {
   display: flex;
   gap: 20px;
-  max-width: 850px;
+  max-width: 680px;
   margin: 0 auto;
   background: white;
   padding: 10px;
@@ -1907,7 +1907,7 @@ body {
 /* --- THE MARKET CARD --- */
 .market-card {
   background: white;
-  border-radius: 24px;
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid #f1f5f9;
   transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -2217,7 +2217,7 @@ body {
    14 GLOBAL ADMISSIONS Contact FORM
    ========================================= */
 .contact-section {
-  padding: 100px 0;
+  padding: 80px 0;
   background: white;
 }
 
@@ -2231,7 +2231,7 @@ body {
 .contact-form-wrapper {
   background: white;
   padding: 40px;
-  border-radius: 24px;
+  border-radius: 16px;
   box-shadow: 0 20px 50px rgba(0,0,0,0.05);
   border: 1px solid #f1f5f9;
 }
@@ -2289,7 +2289,7 @@ body {
   background: var(--dark-bg);
   color: white;
   padding: 40px;
-  border-radius: 24px;
+  border-radius: 16px;
 }
 
 .trust-card h4 {
@@ -2351,12 +2351,12 @@ body {
     opacity: 1;
     transform: none;
   }
-  .tutor-image { flex: none; aspect-ratio: 4 / 5; }
+  .tutor-image { flex: none; aspect-ratio: 4 / 3; }
   .tutor-info { padding: 20px; }
   .review-card { opacity: 1; transform: none; }
 }
 @media (max-width: 600px) {
-  .container { padding-inline: 20px; }
+  .container { padding-inline: 16px; }
   .logo a { min-width: 0; }
   .logo img { height: 40px; }
   .tutors-section, .reviews-section, .contact-section { padding-block: 60px; }

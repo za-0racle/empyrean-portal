@@ -12,6 +12,7 @@ export default function Admin() {
         </header>
 
 
+        <p className="sample-notice">Illustrative dashboard data; not live institutional records.</p>
         <div className="admin-stats">
           <div className="stat-box">
             <i className="fas fa-users"></i>

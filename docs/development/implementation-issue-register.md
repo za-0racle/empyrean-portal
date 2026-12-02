@@ -32,3 +32,11 @@ P1-01 remains open: controller race tests pass but React auth integration remain
 | P1-05 | Assets, SEO and accessibility optimization | Medium | Performance and accessibility unmeasured | Later design/optimization phases | Depends on agreed acceptance criteria |
 
 These assignments retain the original acceptance requirements; none of the above is closed by deferral. Independent local implementation may continue.
+
+## Phase 2 compilation correction
+
+| ID | Finding | Status / evidence |
+|---|---|---|
+| P2-ENC-01 | Navbar.jsx began with a UTF-8 BOM that was written back as mojibake bytes before the import during Phase 2 editing, producing Vite invalid-character errors. | Corrected in the preceding Phase 2 work: current file begins with ASCII `import`, without a BOM. Phase 2 modified text files decode as UTF-8; no other confirmed mojibake or invalid characters detected. A pre-existing UTF-8 BOM in README.md is valid and was preserved. Tests: 13 passed; isolated production build: seven entries; Vite development server returned successful transformed-module responses. React browser rendering remains unverified. |
+
+Prior Phase 1 release verification requirements remain open. Browser, accessibility, auth journeys and effective live Supabase authorization require separate verification.

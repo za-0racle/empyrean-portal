@@ -20,7 +20,7 @@ export default function Programs() {
                 <span><i className="fas fa-signal"></i> All Levels</span>
                 <span><i className="fas fa-users"></i> 500+ Students</span>
               </div>
-              <a href="#" className="btn-text">View Curriculum <i className="fas fa-arrow-right"></i></a>
+              <a href="/catalog.html" className="btn-text">Explore courses <i className="fas fa-arrow-right"></i></a>
             </div>
           </div>
 
@@ -34,7 +34,7 @@ export default function Programs() {
                 <span><i className="fas fa-laptop-code"></i> Ages 8-16</span>
                 <span><i className="fas fa-star"></i> Bestseller</span>
               </div>
-              <a href="#" className="btn-text">View Curriculum <i className="fas fa-arrow-right"></i></a>
+              <a href="/catalog.html" className="btn-text">Explore courses <i className="fas fa-arrow-right"></i></a>
             </div>
           </div>
 
@@ -48,7 +48,7 @@ export default function Programs() {
                 <span><i className="fas fa-book-open"></i> Exam Prep</span>
                 <span><i className="fas fa-clock"></i> 12 Weeks</span>
               </div>
-              <a href="#" className="btn-text">View Curriculum <i className="fas fa-arrow-right"></i></a>
+              <a href="/catalog.html" className="btn-text">Explore courses <i className="fas fa-arrow-right"></i></a>
             </div>
           </div>
         </div>

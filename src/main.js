@@ -1,6 +1,9 @@
-﻿import React from 'react'
+import React from 'react'
 import { createRoot } from 'react-dom/client'
+import './styles/fonts.css'
+import './styles/tokens.css'
 import './styles/style.css'
+import './styles/design-system.css'
 import App from './app/App.jsx'
 import { AuthProvider } from './app/AuthProvider.jsx'
 

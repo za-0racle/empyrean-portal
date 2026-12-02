@@ -1,0 +1,53 @@
+/* Phase 2 visual foundation; existing feature styles remain in style.css. */
+button, input, select, textarea { font-family: inherit; }
+body { font-family: var(--font-body); color: var(--color-text); background: var(--color-page); }
+.container { max-width: none; }
+h1, h2, h3, h4 { color: inherit; line-height: 1.2; letter-spacing: -.025em; }
+.hero-title, .section-header h2, .catalog-hero h1, .programs-section h3, .tutors-section h3, .reviews-section h3, .contact-section h2, .catalog-grid-section h3 { font-family: var(--font-editorial); font-weight: 700; }
+.hero-title { font-size: clamp(2.25rem, 4.5vw, 3.75rem); }
+.navbar { min-height: var(--nav-height); border-bottom: 1px solid var(--color-border); box-shadow: 0 4px 20px rgba(11,31,58,.05); }
+.brand-name { color: var(--brand-navy) !important; letter-spacing: .08em; }
+.brand-sub { color: var(--brand-blue); letter-spacing: .1em; }
+.nav-links a, .logout-link-btn { color: var(--brand-navy); }
+.nav-links a:hover { color: var(--brand-blue); }
+.portal-btn, .btn-portal-primary, .btn-hero-primary { background: var(--brand-blue) !important; color: #fff !important; border-radius: var(--radius-sm); box-shadow: none; }
+.portal-btn:hover, .btn-portal-primary:hover, .btn-hero-primary:hover { background: var(--color-hover) !important; }
+.hero-overlay { background: linear-gradient(90deg, rgba(11,31,58,.95), rgba(11,31,58,.34)) !important; }
+.hero-title, .hero-title .highlight { color: #fff; }
+.hero-title .highlight { color: #f1d789; }
+.motto-badge { border-left: 2px solid var(--brand-gold); padding: 4px 12px; letter-spacing: .08em; color: #fff; }
+.program-card, .market-card, .tutor-card, .trust-card, .review-card, .dash-course-card, .stat-box, .ins-stat-card { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.auth-portal-wrapper { background: var(--color-page); padding-block: clamp(2rem, 6vw, 5rem); }
+.auth-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.auth-header h1 { color: var(--brand-navy); font-size: clamp(1.75rem, 3vw, 2.3rem); }
+.auth-header p { color: var(--color-secondary); }
+.auth-input-group label { color: var(--color-text); font-weight: 600; }
+.auth-input-group input, .auth-input-group select, .auth-input-group textarea { color: var(--color-text); border-color: var(--color-border); }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+button:disabled { opacity: .65; cursor: not-allowed; }
+.portal-layout { max-width: 90rem; margin-inline: auto; gap: var(--space-6); padding: clamp(1rem, 3vw, 2rem); }
+.portal-sidebar, .portal-content { border-color: var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.portal-sidebar { background: var(--brand-navy); color: #fff; }
+.portal-nav a, .portal-nav button { color: #fff; text-decoration: none; padding: .75rem; border-radius: var(--radius-sm); }
+.portal-nav a:hover, .portal-nav button:hover { background: rgba(255,255,255,.12); }
+.portal-nav button, .portal-menu-toggle { background: transparent; border: 1px solid rgba(255,255,255,.45); color: #fff; font: inherit; cursor: pointer; min-height: 44px; }
+.portal-header h1 { color: var(--brand-navy); font: 700 clamp(1.5rem, 2.5vw, 2rem)/1.2 var(--font-body); }
+.sample-notice { color: var(--color-secondary); border-left: 3px solid var(--brand-gold); padding: .6rem 1rem; margin-bottom: 1rem; }
+.footer { background: var(--brand-navy); }
+@media (max-width: 768px) { .portal-layout { gap: var(--space-4); } .portal-menu-toggle { width: 100%; text-align: left; padding: .65rem .75rem; border-radius: var(--radius-sm); } .container { padding-inline: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+.portal-nav a[aria-current="page"] { background: rgba(255,255,255,.16); border-left: 3px solid var(--brand-gold); }
+.auth-input-group input:invalid:not(:placeholder-shown) { border-color: var(--color-error); }
+.auth-message { color: var(--color-error); }
+@media (max-width: 480px) { .auth-card { padding: 1.5rem; } .portal-content { padding: 1rem; } }
+
+section[id] { scroll-margin-top: calc(var(--nav-height) + 1rem); }
+.logo .brand-mark, .footer-logo .brand-mark { flex: 0 0 auto; }
+.logo .brand-mark img, .footer-logo .brand-mark img, .auth-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.logo .brand-mark { width: 48px; height: 48px; }
+.footer-logo .brand-mark { width: 64px; height: 64px; }
+.auth-logo { display: block; width: 88px; height: 88px; margin: 0 auto 1rem; }
+.program-card .card-content { padding: 0; display: flex; flex-direction: column; flex: 1; }
+.tutor-info .bio { color: var(--color-secondary); }
+@media (max-width: 650px) { .footer-grid { text-align: left; gap: 24px; } .footer-motto { border-left: 2px solid var(--brand-gold); padding-left: 15px; } }

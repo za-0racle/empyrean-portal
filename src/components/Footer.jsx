@@ -1,3 +1,4 @@
+import BrandLogo from './common/BrandLogo.jsx'
 export default function Footer() {
   return (
 
@@ -8,8 +9,8 @@ export default function Footer() {
           
           <div className="footer-col brand-info">
             <div className="footer-logo">
-              <img src="/Logo2.png" alt="Empyrean Logo" />
-              <span className="brand-name-foot">EMPYREAN</span>
+              <BrandLogo className="brand-mark" />
+              <span className="brand-name-foot">Empyrean Edu Consult</span>
             </div>
             <p className="footer-motto">"Sic Parvis Magna"<br />Greatness from small beginnings.</p>
             <div className="footer-contact-main">
@@ -20,7 +21,7 @@ export default function Footer() {
 
           
           <div className="footer-col">
-            <h4 className="footer-title">Global Headquarters</h4>
+            <h4 className="footer-title">Locations</h4>
             <div className="hub-item">
               <span className="hub-label">United Kingdom</span>
               <p>1 Savoy Hill, London, WC2R 0BP</p>
@@ -35,7 +36,7 @@ export default function Footer() {
 
           
           <div className="footer-col">
-            <h4 className="footer-title">Regional Operations</h4>
+            <h4 className="footer-title">Regional information</h4>
             <div className="hub-item">
               <span className="hub-label">West Africa (Nigeria)</span>
               <p>Lagos | Ibadan | Ogun State</p>
@@ -55,21 +56,14 @@ export default function Footer() {
               <li><a href="/catalog.html">Course Catalog</a></li>
               <li><a href="/dashboard.html" className="highlight-link">Student Portal</a></li>
             </ul>
-            <div className="footer-socials">
-              <a href="#" className="social-icon"><i className="fab fa-facebook-f"></i></a>
-              <a href="#" className="social-icon"><i className="fab fa-instagram"></i></a>
-              <a href="#" className="social-icon"><i className="fab fa-linkedin-in"></i></a>
-            </div>
+
           </div>
 
         </div>
         
         <div className="footer-bottom">
           <p>&copy; 2026 Empyrean Edu Consult. Built for Global Excellence.</p>
-          <div className="footer-legal">
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-          </div>
+
         </div>
       </div>
     </footer>
