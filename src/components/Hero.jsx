@@ -12,12 +12,9 @@ export default function Hero() {
             Empowering Young Minds for <br />
             <span className="highlight">Global Excellence</span>
           </h1>
-          <p className="hero-description">
-            Premium UK-Standard tutoring for K-12, GCSE, IGCSE, and Coding. 
-            Customized learning paths for students aged 8–18, worldwide.
-          </p>
+          <p className="hero-description">Explore academic support, examination preparation and technology learning, and talk to us about your needs.</p>
           <div className="hero-btns">
-            <a href="/catalog.html" className="btn-hero-primary">Enroll Now</a>
+            <a href="/admissions.html" className="btn-hero-primary">Enquire about learning</a>
             <a href="#programs" className="btn-hero-secondary">Explore Programs</a>
           </div>
         </div>

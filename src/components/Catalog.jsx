@@ -1,56 +1,14 @@
-import { allCourses } from '../modules/courseData';
-
+import { useState } from 'react'
+import { programmes, filterProgrammes, findProgramme, programmeContactUrl } from '../config/publicContent.js'
 
 export default function Catalog() {
- return (
-    <>
-
-    <section className="catalog-hero">
-      <div className="container">
-        <h1>Global <span className="highlight">Course Catalog</span></h1>
-        <p>Find the right program to unlock your international future.</p>
-        
-        
-        <div className="filter-container">
-          <div className="search-wrapper">
-            <i className="fas fa-search"></i>
-            <input type="text" id="course-search" placeholder="Search by subject, tutor, or exam..." />
-          </div>
-          <select id="category-filter">
-            <option value="all">All Categories</option>
-            <option value="Coding & Tech">Coding & Technology</option>
-            <option value="Standardized Tests">Exam Prep</option>
-            <option value="K-12 Core">K-12 Essentials</option>
-          </select>
-        </div>
-      </div>
-    </section>
-
-    <section className="catalog-grid-section">
-      <div className="container">
-        <div className="course-market-grid" id="course-grid">
-          {allCourses.map(course => (
-            <div className="market-card" key={course.id}>
-              <div className="card-img-wrapper">
-                <img src={course.image} alt={course.title} />
-                <span className="price-tag">{course.price}</span>
-              </div>
-              <div className="card-content">
-                <span className="cat-label">{course.category}</span>
-                <h3>{course.title}</h3>
-                <p className="tutor-name">by <strong>{course.tutor}</strong></p>
-                <div className="course-stats">
-                  <span><i className="fas fa-signal"></i> {course.level}</span>
-                  <span><i className="fas fa-clock"></i> {course.duration}</span>
-                </div>
-                <button className="btn-enroll-full">Enroll Now</button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  
-    </>
- )
+  const [search, setSearch] = useState('')
+  const [category, setCategory] = useState('all')
+  const id = new URLSearchParams(window.location.search).get('programme')
+  if (id !== null) {
+    const item = findProgramme(programmes, id)
+    return <section className="public-section"><div className="container"><a href="/catalog.html">All programmes</a>{item ? <><h1>{item.title}</h1><p>{item.description}</p><p className="public-note">This is a learning area, not a scheduled course listing.</p><p>Contact us to discuss availability, learner needs and arrangements.</p><a className="btn-portal-primary public-action" href={programmeContactUrl(item.id)}>Ask about this programme</a><h2>Explore related learning areas</h2><ul>{programmes.filter(other => other.id !== item.id).map(other => <li key={other.id}><a href={`/catalog.html?programme=${encodeURIComponent(other.id)}`}>{other.title}</a></li>)}</ul></> : <><h1>Programme not found</h1><p>Choose a programme from the list.</p></>}</div></section>
+  }
+  const results = filterProgrammes(programmes, search, category)
+  return <section className="public-section"><div className="container"><div className="public-intro"><span className="subtitle">Learning at Empyrean</span><h1>Explore our programmes</h1><p>Discover the learning areas currently described on our website. Contact us to confirm availability and arrangements.</p></div><div className="public-filters"><label htmlFor="course-search">Search programmes</label><input id="course-search" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search learning areas" /><label htmlFor="category-filter">Category</label><select id="category-filter" value={category} onChange={e => setCategory(e.target.value)}><option value="all">All categories</option>{[...new Set(programmes.map(p => p.category))].map(value => <option key={value} value={value}>{value}</option>)}</select><button type="button" onClick={() => { setSearch(''); setCategory('all') }}>Reset filters</button></div><p role="status">{results.length} {results.length === 1 ? 'programme' : 'programmes'} found</p>{results.length ? <div className="public-grid">{results.map(item => <article className="public-card" key={item.id}><span className="subtitle">{item.category}</span><h2>{item.title}</h2><p>{item.description}</p><a href={`/catalog.html?programme=${encodeURIComponent(item.id)}`}>View programme details</a></article>)}</div> : <p>No programmes match your search. Try another search or reset the filters.</p>}<p className="public-note">This is a guide to learning areas, not a live course or enrollment list.</p></div></section>
 }

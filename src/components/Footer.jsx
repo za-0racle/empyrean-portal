@@ -20,40 +20,14 @@ export default function Footer() {
           </div>
 
           
-          <div className="footer-col">
-            <h4 className="footer-title">Locations</h4>
-            <div className="hub-item">
-              <span className="hub-label">United Kingdom</span>
-              <p>1 Savoy Hill, London, WC2R 0BP</p>
-              <a href="tel:+447781504529" className="hub-link">+44 7781 504529</a>
-            </div>
-            <div className="hub-item">
-              <span className="hub-label">North America</span>
-              <p>New York, USA | Toronto, Canada</p>
-              <span className="status-badge">Satellite Support</span>
-            </div>
-          </div>
+          <div className="footer-col"><h4 className="footer-title">Learning</h4><ul className="footer-nav"><li><a href="/catalog.html">Programmes</a></li><li><a href="/learning-centre.html">Learning support</a></li><li><a href="/services.html">Services</a></li></ul></div>
+          <div className="footer-col"><h4 className="footer-title">Get started</h4><ul className="footer-nav"><li><a href="/admissions.html">Admissions</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/faq.html">Frequently asked questions</a></li></ul></div>
 
-          
-          <div className="footer-col">
-            <h4 className="footer-title">Regional information</h4>
-            <div className="hub-item">
-              <span className="hub-label">West Africa (Nigeria)</span>
-              <p>Lagos | Ibadan | Ogun State</p>
-              <a href="tel:+2348106035676" className="hub-link">+234 810 603 5676</a>
-            </div>
-            <div className="hub-item">
-              <span className="hub-label">Ireland Support</span>
-              <p>Dublin, Ireland</p>
-            </div>
-          </div>
-
-          
           <div className="footer-col last-col">
             <h4 className="footer-title">Explore Portal</h4>
             <ul className="footer-nav">
               <li><a href="/">Home</a></li>
-              <li><a href="/catalog.html">Course Catalog</a></li>
+              <li><a href="/about.html">About us</a></li><li><a href="/catalog.html">Programmes</a></li><li><a href="/admissions.html">Admissions</a></li><li><a href="/faq.html">Frequently asked questions</a></li><li><a href="/contact.html">Contact</a></li>
               <li><a href="/dashboard.html" className="highlight-link">Student Portal</a></li>
             </ul>
 

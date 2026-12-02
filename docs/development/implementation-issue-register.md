@@ -40,3 +40,15 @@ These assignments retain the original acceptance requirements; none of the above
 | P2-ENC-01 | Navbar.jsx began with a UTF-8 BOM that was written back as mojibake bytes before the import during Phase 2 editing, producing Vite invalid-character errors. | Corrected in the preceding Phase 2 work: current file begins with ASCII `import`, without a BOM. Phase 2 modified text files decode as UTF-8; no other confirmed mojibake or invalid characters detected. A pre-existing UTF-8 BOM in README.md is valid and was preserved. Tests: 13 passed; isolated production build: seven entries; Vite development server returned successful transformed-module responses. React browser rendering remains unverified. |
 
 Prior Phase 1 release verification requirements remain open. Browser, accessibility, auth journeys and effective live Supabase authorization require separate verification.
+
+## Phase 3 content and release requirements
+
+Public programme discovery uses existing site descriptions and is not a live course catalog; availability, delivery and descriptions require owner confirmation. Tutor identities and claims, testimonials, contact destinations and regional information require verification. Legal pages explicitly say policies are being prepared and require institutional approval before release. Browser, accessibility, auth and live Supabase authorization checks remain open. Robots directives are not access control.
+
+## Phase 3B remaining requirements
+
+Existing staff roles, photographs, regional addresses, contact destinations and other public claims require owner confirmation before release. Testimonials remain withheld. Privacy and terms remain unapproved. Public HTML remains client-rendered with no prerendering; authenticated modules remain eagerly imported. ESLint, React integration, browser responsive/accessibility, auth journeys, dependency security and live Supabase policy checks remain open. See phase3-owner-confirmation.md.
+
+## Phase 3C release tracking
+
+Public summary snapshots and lazy portal chunks are implemented. Browser verification of snapshot replacement, interactive forms, visual layout and code splitting remains open. Live RLS, auth journeys, ESLint, React integration, accessibility, dependency security, production routing, owner content, contact destinations and legal approvals remain release requirements. Query-based programme details are not individually prerendered.

@@ -1,136 +1,16 @@
+import { useState } from 'react'
+import { programmes } from '../config/publicContent.js'
+import { createInquiry, selectedProgramme } from '../config/inquiry.js'
 export default function Contact() {
+ const initial = new URLSearchParams(window.location.search).get('programme') || ''
+ const [programme, setProgramme] = useState(selectedProgramme(initial)?.id || '')
+ const [draft, setDraft] = useState(null)
+ const [error, setError] = useState('')
  function submit(e) {
    e.preventDefault()
    const data = new FormData(e.currentTarget)
-   const message = `Hello, I would like to enquire about Empyrean.\n\nName: ${data.get('name')}\nEmail: ${data.get('email')}\nLocation: ${data.get('location')}\nProgram: ${data.get('program')}\n\nLearning goals: ${data.get('message') || 'Not provided'}`
-   const destination = data.get('contact_method') === 'Email'
-     ? `mailto:hello@empyreanglobalacademy.com?subject=${encodeURIComponent('Admissions inquiry')}&body=${encodeURIComponent(message)}`
-     : `https://wa.me/447781504529?text=${encodeURIComponent(message)}`
-   window.location.href = destination
+   try { setDraft(createInquiry({name:data.get('name'), email:data.get('email'), programme, message:data.get('message'), channel:data.get('contact_method')})); setError('') }
+   catch (err) { setDraft(null); setError(err.message) }
  }
- return (
-
-    <section id="contact" className="contact-section">
-      <div className="container contact-container">
-        
-        
-        <div className="contact-form-wrapper">
-          <div className="form-header">
-            <h2 className="vibrant-title">Start the Journey</h2>
-            <p>Speak with our admissions team about your child's future.</p>
-          </div>
-
-          <p className="contact-note">We’ll open your chosen app with a draft for you to review and send.</p>
-          <form id="admissions-form" onSubmit={submit}>
-            <div className="form-grid">
-              <div className="auth-input-group">
-                <label htmlFor="contact-name">Parent Full Name</label>
-                <div className="input-wrapper">
-                  <i className="fas fa-user"></i>
-                  <input id="contact-name" type="text" name="name" placeholder="Enter name" required />
-                </div>
-              </div>
-
-              <div className="auth-input-group">
-                <label htmlFor="contact-email">Email Address</label>
-                <div className="input-wrapper">
-                  <i className="fas fa-envelope"></i>
-                  <input id="contact-email" type="email" name="email" placeholder="email@example.com" required />
-                </div>
-              </div>
-
-              <div className="auth-input-group">
-                <label htmlFor="contact-location">Location / Country</label>
-                <div className="input-wrapper">
-                  <i className="fas fa-globe"></i>
-                  <select id="contact-location" name="location" required>
-                    <option value="United Kingdom">United Kingdom</option>
-                    <option value="Nigeria">Nigeria</option>
-                    <option value="Canada">Canada</option>
-                    <option value="USA">United States</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="auth-input-group">
-                <label htmlFor="contact-program">Program of Interest</label>
-                <div className="input-wrapper">
-                  <i className="fas fa-graduation-cap"></i>
-                  <select id="contact-program" name="program" required>
-                    <option value="Coding">Coding & AI</option>
-                    <option value="GCSE">GCSE/IGCSE Prep</option>
-                    <option value="K-12">K-12 Core Essentials</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div className="auth-input-group">
-              <label>How should we contact you?</label>
-              <div className="contact-method-group">
-                <label className="radio-label">
-                  <input type="radio" name="contact_method" value="WhatsApp" defaultChecked />
-                  <span><i className="fab fa-whatsapp"></i> WhatsApp</span>
-                </label>
-                <label className="radio-label">
-                  <input type="radio" name="contact_method" value="Email" />
-                  <span><i className="fas fa-envelope"></i> Email</span>
-                </label>
-              </div>
-            </div>
-
-            <div className="auth-input-group">
-              <label htmlFor="contact-message">Learning Goals / Message</label>
-              <textarea id="contact-message" name="message" rows="4" placeholder="Tell us about your student..."></textarea>
-            </div>
-
-            <button type="submit" className="btn-portal-primary" id="form-submit-btn">
-              <span>Prepare Inquiry</span>
-              <i className="fas fa-paper-plane"></i>
-            </button>
-          </form>
-
-          
-        </div>
-
-        
-        <div className="contact-trust-sidebar">
-          <div className="trust-card">
-            <h4>Why Empyrean?</h4>
-            <ul className="trust-list">
-              <li>
-                <i className="fas fa-certificate"></i>
-                <div>
-                  <strong>UK Standard Curriculum</strong>
-                  <p>Materials aligned with top-tier international standards.</p>
-                </div>
-              </li>
-              <li>
-                <i className="fas fa-user-check"></i>
-                <div>
-                  <strong>Vetted Educators</strong>
-                  <p>All instructors pass rigorous academic and safety checks.</p>
-                </div>
-              </li>
-              <li>
-                <i className="fas fa-bolt"></i>
-                <div>
-                  <strong>Immediate Start</strong>
-                  <p>Enroll today and begin the journey to greatness.</p>
-                </div>
-              </li>
-            </ul>
-            
-            <div className="direct-contact">
-              <p>Prefer to call?</p>
-              <a href="tel:+447781504529" className="phone-link">+44 7781 504529</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  
- )
+ return <section id="contact" className="contact-section"><div className="container contact-container"><div className="contact-form-wrapper"><div className="form-header"><h2 className="vibrant-title">Start the journey</h2><p>Tell us what you are looking for.</p></div><p className="contact-note">Prepare and review a draft, then open your chosen app to send it. Please do not include sensitive information about a child.</p><form id="admissions-form" onSubmit={submit} onChange={() => setDraft(null)}><div className="form-grid"><div className="auth-input-group"><label htmlFor="contact-name">Your name</label><input id="contact-name" type="text" name="name" required /></div><div className="auth-input-group"><label htmlFor="contact-email">Email address</label><input id="contact-email" type="email" name="email" required /></div><div className="auth-input-group"><label htmlFor="contact-program">Programme of interest</label><select id="contact-program" value={programme} onChange={e => setProgramme(e.target.value)} required><option value="">Select a programme</option>{programmes.map(item => <option value={item.id} key={item.id}>{item.title}</option>)}</select></div></div><fieldset className="auth-input-group"><legend>How would you like to send your enquiry?</legend><div className="contact-method-group"><label className="radio-label"><input type="radio" name="contact_method" value="WhatsApp" defaultChecked /> WhatsApp</label><label className="radio-label"><input type="radio" name="contact_method" value="Email" /> Email</label></div></fieldset><div className="auth-input-group"><label htmlFor="contact-message">Message (optional)</label><textarea id="contact-message" name="message" rows="4" /></div>{error && <p className="auth-message" role="alert">{error}</p>}<button type="submit" className="btn-portal-primary">Prepare enquiry</button></form>{draft && <div className="inquiry-preview"><h3>Review your draft</h3><p className="inquiry-preview-text">{draft.body}</p><a className="btn-portal-primary public-action" href={draft.url}>Open communication app</a><p>Opening the app does not send the message automatically.</p></div>}</div><aside className="contact-trust-sidebar"><div className="trust-card"><h2>Talk to our team</h2><p>Tell us what you are looking for and we can discuss the available options.</p><div className="direct-contact"><a href="tel:+447781504529" className="phone-link">+44 7781 504529</a></div></div></aside></div></section>
 }

@@ -1,28 +1,29 @@
+import { lazy, Suspense } from 'react'
 import { useAuth } from './AuthProvider.jsx'
 import { resolveRoute } from './routes.js'
 import PublicLayout from '../components/layout/PublicLayout.jsx'
 import { LoadingIndicator, ErrorState } from '../components/common/Feedback.jsx'
 import Hero from '../components/Hero.jsx'
-import Programs from '../components/Programs.jsx'
-import Tutors from '../components/Tutors.jsx'
-import Reviews from '../components/Reviews.jsx'
+import HomeSections from '../components/HomeSections.jsx'
 import Contact from '../components/Contact.jsx'
 import Signup from '../components/Signup.jsx'
 import Login from '../components/Login.jsx'
 import Catalog from '../components/Catalog.jsx'
-import Dashboard from '../components/Dashboard.jsx'
-import Instructor from '../components/Instructor.jsx'
-import Admin from '../components/Admin.jsx'
-import Account from '../components/Account.jsx'
+const Dashboard = lazy(() => import('../components/Dashboard.jsx'))
+const Instructor = lazy(() => import('../components/Instructor.jsx'))
+const Admin = lazy(() => import('../components/Admin.jsx'))
+const Account = lazy(() => import('../components/Account.jsx'))
+import PublicPages from '../components/PublicPages.jsx'
 
 export default function App() {
   const auth = useAuth()
   const route = resolveRoute(window.location.pathname, window.location.search)
   let page
-  if (route === 'home') page = <><Hero /><Programs /><Tutors /><Reviews /><Contact /></>
+  if (route === 'home') page = <><Hero /><HomeSections /><Contact /></>
   else if (route === 'catalog') page = <Catalog />
   else if (route === 'signup') page = <Signup />
   else if (route === 'login') page = <Login />
+  else if (['about', 'services', 'centre', 'educators', 'admissions', 'contact', 'faq', 'privacy', 'terms'].includes(route)) page = <PublicPages page={route} />
   else if (route === 'not-found') page = <section className="container"><h1>Page not found</h1><a href="/">Return home</a></section>
   else if (auth.status === 'loading') page = <LoadingIndicator>Loading your account?</LoadingIndicator>
   else if (route === 'recovery') page = <Account user={auth.user} recovery />
@@ -32,5 +33,5 @@ export default function App() {
   else if (auth.profile.role === 'instructor') page = <Instructor user={auth.user} />
   else if (auth.profile.role === 'admin') page = <Admin user={auth.user} />
   else page = <Dashboard user={auth.user} />
-  return <PublicLayout user={auth.user}>{page}</PublicLayout>
+  return <PublicLayout user={auth.user}><Suspense fallback={<LoadingIndicator>Loading page...</LoadingIndicator>}>{page}</Suspense></PublicLayout>
 }

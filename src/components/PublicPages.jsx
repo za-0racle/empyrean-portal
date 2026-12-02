@@ -1,0 +1,18 @@
+import Contact from './Contact.jsx'
+import Faq from './Faq.jsx'
+const pages = {
+  about: { label: 'About us', title: 'Learning with Empyrean Edu Consult', body: 'Empyrean Edu Consult brings together online education, tutoring and educational consultancy for learners and families.' },
+  services: { label: 'Our services', title: 'Support for your learning journey', body: 'Explore tutoring and educational consultancy, and contact us to discuss the support available for your needs.' },
+  centre: { label: 'Learning support', title: 'Explore learning support', body: 'Discover academic support and exam preparation described in our programmes, and ask us about suitable arrangements.' },
+  admissions: { label: 'Getting started', title: 'Start with an enquiry', body: 'Explore the programmes, then prepare an enquiry by email or WhatsApp. Our team can discuss learning requirements and explain the available arrangements.' },
+  educators: { label: 'Our educators', title: 'Meet our team', body: 'Our existing website introduces Oluranti Akintunde, Khaleed O. Adedokun, Kalu Gift and Iyanuoluwa Awomeju. Please contact us for current educator and subject information.' },
+  privacy: { label: 'Privacy', title: 'Privacy information', body: 'Our privacy policy is being prepared. Please contact us for information about how your data is handled.' },
+  terms: { label: 'Terms', title: 'Terms and conditions', body: 'Our terms and conditions are being prepared. Please contact us for current information.' },
+}
+export default function PublicPages({ page }) {
+  if (page === 'contact') return <><section className="public-section"><div className="container"><h1>Contact us</h1><p>Prepare an enquiry using your preferred communication app.</p></div></section><Contact /></>
+  if (page === 'faq') return <><section className="public-section"><div className="container"><h1>Frequently asked questions</h1></div></section><Faq heading="Questions about learning" /></>
+  const info = pages[page]
+  if (!info) return null
+  return <section className="public-section"><div className="container public-page"><span className="subtitle">{info.label}</span><h1>{info.title}</h1><p>{info.body}</p><div className="public-actions"><a className="btn-portal-primary public-action" href="/contact.html">Contact us</a><a href="/catalog.html">Explore programmes</a></div>{page === 'about' && <><h2>Our approach</h2><p>Explore academic support, examination preparation and technology learning areas, then contact us to discuss your needs.</p><p>Our existing motto is Sic Parvis Magna: greatness from small beginnings.</p><a href="/services.html">Explore our services</a></>}{page === 'services' && <><h2>Explore support</h2><div className="public-grid"><article className="public-card"><h3>Tutoring</h3><p>Explore academic and technology learning areas.</p><a href="/catalog.html">View programmes</a></article><article className="public-card"><h3>Educational consultancy</h3><p>Contact us to discuss the support available.</p><a href="/contact.html">Make an enquiry</a></article></div></>}{page === 'centre' && <><h2>Learning areas</h2><ul><li><a href="/catalog.html?programme=academic-support">Academic support</a></li><li><a href="/catalog.html?programme=exam-preparation">Exam preparation</a></li><li><a href="/catalog.html?programme=coding">Digital learning</a></li></ul><p>Contact us to confirm how each learning area is delivered.</p></>}{page === 'admissions' && <><ol><li>Explore programme information.</li><li>Prepare and review an enquiry.</li><li>Discuss your learning needs and available arrangements.</li></ol><p className="public-note">Preparing an enquiry does not create an account or an enrollment.</p></>}</div></section>
+}
