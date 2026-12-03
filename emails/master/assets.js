@@ -7,3 +7,12 @@ export const emailAssets = Object.freeze({
   footer: `${storageBase}/email_footer.png`,
   decorations: `${storageBase}/Email_decoration.png`,
 })
+
+export const emailIllustrations = Object.freeze({
+  header: `${storageBase}/email_header_compact.png`,
+  footer: `${storageBase}/email_footer_compact.png`,
+  online: `${storageBase}/service_online_learning.png`,
+  educators: `${storageBase}/service_educators.png`,
+  academic: `${storageBase}/service_academic_support.png`,
+  technology: `${storageBase}/service_technology.png`,
+})

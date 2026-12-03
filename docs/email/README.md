@@ -3,7 +3,7 @@
 ## Assets and previews
 Original approved artwork remains in `public/Email Graphics/`. The proportional 1200px JPEG derivatives are in `public/email-graphics/`. Production images use the public Supabase Storage bucket, configured centrally in `emails/master/assets.js`. The source decoration sheet is not displayed. Open `emails/previews/*.html` locally and resize a browser to 640px and 390px to review; previews and dashboard templates use the same public Supabase Storage images.
 
-Run `node scripts/generate-email-templates.js` after changing the master. Application examples use fictional names and a non-token link. Do not use previews for actual authentication.
+Run `node scripts/generate-email-templates.js` for the original templates and `node scripts/generate-account-email-templates.js` for the illustrated change-email and reset-password templates. Application examples use fictional names and a non-token link. Do not use previews for actual authentication.
 
 ## Supabase dashboard
 In Authentication > Email Templates, select each template, paste the corresponding `emails/supabase/*.html` content and set the subject:

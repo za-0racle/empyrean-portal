@@ -1,7 +1,7 @@
 ﻿import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { emailAssets } from '../emails/master/assets.js'
+import { emailAssets, emailIllustrations } from '../emails/master/assets.js'
 import { renderApplicationEmail } from '../emails/application/templates.js'
 import { sendTransactionalEmail } from '../server/email/send.js'
 const data = { name:'<Alex & Co>', actionUrl:'https://www.empyreanglobalacademy.com/login.html' }
@@ -27,7 +27,8 @@ test('hosted assets preserve exact public URLs and Supabase templates use shared
  for (const url of Object.values(emailAssets)) { const parsed = new URL(url); assert.equal(parsed.protocol, 'https:'); assert.equal(parsed.hostname, 'vqaedebcphbphxbvzvzu.supabase.co') }
  for (const name of ['confirm-signup','invite-user','magic-link','reset-password','change-email','reauthentication']) {
   const html = readFileSync(`emails/supabase/${name}.html`, 'utf8')
-  for (const asset of [emailAssets.header,emailAssets.hero,emailAssets.footer]) assert.ok(html.includes(asset))
+  const compact = ['change-email', 'reset-password'].includes(name)
+  for (const asset of [compact ? emailIllustrations.header : emailAssets.header, emailAssets.hero, compact ? emailIllustrations.footer : emailAssets.footer]) assert.ok(html.includes(asset))
   assert.ok(html.includes(name === 'reauthentication' ? '{{ .Token }}' : '{{ .ConfirmationURL }}'))
   assert.ok(!html.includes(emailAssets.decorations))
  }

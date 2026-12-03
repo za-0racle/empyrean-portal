@@ -22,6 +22,7 @@ const auth = {
  'reauthentication': ['Your verification code','Use this verification code to confirm your identity: {{ .Token }}',null],
 }
 for (const [name,[title,body,button]] of Object.entries(auth)) {
+ if (['change-email', 'reset-password'].includes(name)) continue
  let html = layout({ title, body, button, action: button ? '{{ .ConfirmationURL }}' : null, trustedSupabaseAction: true, note:'If you did not request this, please contact our team.' })
  html = html.replaceAll('{{ .Token }}','{{ .Token }}')
  writeFileSync(`emails/supabase/${name}.html`,formatHtml(html)+'\n')
