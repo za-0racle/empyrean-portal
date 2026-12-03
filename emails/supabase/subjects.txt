@@ -1,0 +1,6 @@
+confirm-signup.html: Confirm your email
+invite-user.html: You are invited
+magic-link.html: Your sign-in link
+change-email.html: Confirm your new email address
+reset-password.html: Reset your password
+reauthentication.html: Your verification code

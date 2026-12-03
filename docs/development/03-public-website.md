@@ -1,0 +1,13 @@
+# Public website implementation
+
+Public routes: /, /catalog.html with optional programme query, /about.html, /services.html, /learning-centre.html, /educators.html, /admissions.html, /contact.html, /faq.html, /privacy.html and /terms.html. Every page is an HTML Vite input; the existing React router selects the content. Existing auth and portal URLs remain.
+
+Programme discovery filters existing learning-area descriptions locally; it is not live Supabase data and does not create enrollment. Inquiry prepares a draft in a visitor-selected email or WhatsApp app. Legal pages are explicitly pending approval. Page metadata, sitemap and robots are present; crawler rendering, production headers and deployment route behavior require verification.
+
+Owner verification needed: programme availability, learning objectives and delivery, tutor identities and biographies, photos and testimonials, current contact destinations, regional locations, legal policies and actual admissions arrangements. No guarantees or prices are asserted by the new catalog. Browser accessibility, responsive behavior, live RLS and actual enrollment remain unverified.
+
+Phase 3B: homepage uses centralized programme and FAQ content. Programme detail links preselect inquiry. Contact prepares a reviewable encoded email or WhatsApp draft, not a submission or enrollment. Public content is still client-rendered; no prerendering implemented. Static generated HTML contains metadata and an empty application root, so crawler execution of JavaScript remains a limitation. Owner decisions are consolidated in phase3-owner-confirmation.md.
+
+Phase 3C: Vite build renders static public summary snapshots into the root for nine public entries using React server rendering and no live database. Client createRoot replaces the snapshot on initialization rather than hydrating it; browser interaction and visual continuity remain unverified. Protected and pending legal entries are not prerendered. Public snapshots include links to programme query URLs, but shareable detail URLs are client-rendered and share the catalog canonical. Student, instructor, admin and account views are lazy-loaded after route/role selection; code splitting is not authorization. Deployment must serve the HTML entry files and assets from the site root.
+
+Phase 3D adds /courses.html as an informational course discovery page; /catalog.html remains programme discovery, and Services and Learning Centre routes remain available. Course listings and individual detail pages are withheld until publishable data is available. Public layout, footer and contact controls were revised; browser visual verification is still required.
