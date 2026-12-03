@@ -13,3 +13,12 @@ test('programme IDs and public navigation use known routes', () => {
  assert.equal(findProgramme(programmes, 'invalid'), null)
  for (const item of publicNavigation) assert.notEqual(resolveRoute(item.href), 'not-found')
 })
+
+test('primary navigation separates programmes and courses', () => {
+ const programmesLink = publicNavigation.find(item => item.label === 'Programmes')
+ const coursesLink = publicNavigation.find(item => item.label === 'Courses')
+ assert.equal(programmesLink.href, '/catalog.html')
+ assert.equal(coursesLink.href, '/courses.html')
+ assert.notEqual(resolveRoute(coursesLink.href), 'not-found')
+ assert.ok(!publicNavigation.some(item => item.label === 'Services'))
+})

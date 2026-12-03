@@ -23,5 +23,5 @@ test('programme links preserve selection and catalog snapshots show programmes',
 test('sitemap public paths have snapshot support and do not include portal routes', async () => {
  const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
  for (const path of ['/dashboard.html', '/admin.html', '/instructor.html']) assert.ok(!sitemap.includes(path))
- for (const path of ['about.html','catalog.html','services.html','contact.html','faq.html']) assert.ok(sitemap.includes(path) && prerenderedFiles.includes(path))
+ for (const path of ['about.html','catalog.html','courses.html','services.html','contact.html','faq.html']) assert.ok(sitemap.includes(path) && prerenderedFiles.includes(path))
 })

@@ -1,0 +1,15 @@
+import { emailAssets } from './assets.js'
+﻿export const BASE = 'https://www.empyreanglobalacademy.com'
+export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+export function safeUrl(value) {
+  const u = new URL(value)
+  if (u.protocol !== 'https:' || u.origin !== BASE) throw new Error('Action URL must use the approved website origin')
+  return u.href
+}
+export function layout({ title, greeting, body, button, action, note, services = false, trustedSupabaseAction = false }) {
+ const h = escapeHtml
+ const buttonUrl = trustedSupabaseAction ? action : action ? safeUrl(action) : ''
+ const img = (name, alt) => `<img src="${emailAssets[name]}" width="600" alt="${h(alt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;">`
+ const cta = buttonUrl ? `<table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#4f46e5" style="border-radius:10px;"><a href="${trustedSupabaseAction ? buttonUrl : h(buttonUrl)}" style="display:inline-block;padding:15px 25px;color:#ffffff;text-decoration:none;font-weight:bold;font-family:Arial,sans-serif;">${h(button)}</a></td></tr></table><p style="font-size:13px;line-height:1.5;overflow-wrap:anywhere;">If the button does not work, use this link: <a href="${trustedSupabaseAction ? buttonUrl : h(buttonUrl)}">${trustedSupabaseAction ? buttonUrl : h(buttonUrl)}</a></p>` : ''
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${h(title)}</title></head><body style="margin:0;padding:0;background:#edf1ff;color:#142456;font-family:Arial,sans-serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#edf1ff;"><tr><td align="center" style="padding:20px 8px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#fff;"><tr><td>${img('header','Empyrean Edu Consult. Sic Parvis Magna.')}</td></tr><tr><td>${img('hero','Students learning in an illustrated educational landscape.')}</td></tr><tr><td style="padding:26px 28px;color:#142456;font-size:16px;line-height:1.6;"><h1 style="margin:0 0 18px;font-size:26px;line-height:1.25;color:#142456;">${h(title)}</h1>${greeting ? `<p>${h(greeting)}</p>` : ''}<p>${h(body)}</p>${cta}${note ? `<p style="font-size:14px;color:#485973;">${h(note)}</p>` : ''}</td></tr>${services ? `<tr><td>${img('services','Online education, educational consultancy, learning support and technology learning.')}</td></tr>` : ''}<tr><td>${img('footer','Greatness from small beginnings.')}</td></tr><tr><td style="background:#101d50;color:#eaf1ff;padding:20px 28px;text-align:center;font-size:13px;line-height:1.6;">Empyrean Edu Consult &middot; Sic Parvis Magna<br>Greatness from small beginnings<br><a style="color:#ffffff;" href="${BASE}/">Visit our website</a> &middot; <a style="color:#ffffff;" href="mailto:hello@empyreanglobalacademy.com">Contact us</a></td></tr></table></td></tr></table></body></html>`
+}

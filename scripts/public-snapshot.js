@@ -4,6 +4,7 @@ import { programmes, publicNavigation, faqItems } from '../src/config/publicCont
 const h = React.createElement
 const pages = {
   'index.html': ['Empowering Young Minds for Global Excellence', 'Explore academic support, examination preparation and technology learning, and talk to us about your needs.'],
+  'courses.html': ['Discover individual courses', 'Current course listings are not yet available online. Explore our programmes or contact us about availability.'],
   'about.html': ['Learning with Empyrean Edu Consult', 'Empyrean Edu Consult brings together online education, tutoring and educational consultancy for learners and families.'],
   'services.html': ['Support for your learning journey', 'Explore tutoring and educational consultancy, and contact us to discuss available support.'],
   'learning-centre.html': ['Explore learning support', 'Discover academic support, examination preparation and technology learning.'],

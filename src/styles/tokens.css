@@ -1,4 +1,5 @@
 :root {
+  --heritage-indigo: #4f46e5; --heritage-violet: #6366f1; --heritage-gold: #f59e0b; --heritage-night: #020617; --heritage-slate: #94a3b8; --heritage-light: #f1f5f9; --heritage-soft-indigo: #eef2ff; --heritage-whatsapp: #25d366;
   --brand-navy: #0b1f3a; --brand-blue: #1d4ed8; --brand-gold: #c9a227; --brand-ivory: #f8f6f0;
   --color-text: #0b1f3a; --color-secondary: #475569; --color-muted: #59677a;
   --color-page: #f5f7fa; --color-surface: #fff; --color-elevated: #fff; --color-border: #d8e0ea;

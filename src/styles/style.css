@@ -453,7 +453,7 @@ body {
   overflow: hidden;
   background: #020617; /* Fallback deep navy */
   /* Isolated Background */
-  background-image: url('/bg4.png') !important;
+  background-image: url('/bg4-web.webp') !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
   background-size: cover !important;

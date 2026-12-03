@@ -14,6 +14,7 @@ export default defineConfig({
         dashboard: resolve(__dirname, 'dashboard.html'),
         admin: resolve(__dirname, 'admin.html'),
         instructor: resolve(__dirname, 'instructor.html'),
+        'courses': resolve(__dirname, 'courses.html'),
         'about': resolve(__dirname, 'about.html'),
         'services': resolve(__dirname, 'services.html'),
         'learning-centre': resolve(__dirname, 'learning-centre.html'),

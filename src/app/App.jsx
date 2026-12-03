@@ -5,7 +5,6 @@ import PublicLayout from '../components/layout/PublicLayout.jsx'
 import { LoadingIndicator, ErrorState } from '../components/common/Feedback.jsx'
 import Hero from '../components/Hero.jsx'
 import HomeSections from '../components/HomeSections.jsx'
-import Contact from '../components/Contact.jsx'
 import Signup from '../components/Signup.jsx'
 import Login from '../components/Login.jsx'
 import Catalog from '../components/Catalog.jsx'
@@ -19,11 +18,11 @@ export default function App() {
   const auth = useAuth()
   const route = resolveRoute(window.location.pathname, window.location.search)
   let page
-  if (route === 'home') page = <><Hero /><HomeSections /><Contact /></>
+  if (route === 'home') page = <><Hero /><HomeSections /></>
   else if (route === 'catalog') page = <Catalog />
   else if (route === 'signup') page = <Signup />
   else if (route === 'login') page = <Login />
-  else if (['about', 'services', 'centre', 'educators', 'admissions', 'contact', 'faq', 'privacy', 'terms'].includes(route)) page = <PublicPages page={route} />
+  else if (['courses', 'about', 'services', 'centre', 'educators', 'admissions', 'contact', 'faq', 'privacy', 'terms'].includes(route)) page = <PublicPages page={route} />
   else if (route === 'not-found') page = <section className="container"><h1>Page not found</h1><a href="/">Return home</a></section>
   else if (auth.status === 'loading') page = <LoadingIndicator>Loading your account?</LoadingIndicator>
   else if (route === 'recovery') page = <Account user={auth.user} recovery />

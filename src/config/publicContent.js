@@ -1,12 +1,12 @@
 // Existing site programme descriptions; availability and details require owner confirmation.
 export const programmes = [
-  { id: 'academic-support', title: 'K-12 academic support', category: 'Academic support', description: 'Support in English, mathematics and science for primary and secondary learners.' },
-  { id: 'exam-preparation', title: 'GCSE and IGCSE preparation', category: 'Exam preparation', description: 'Tutoring focused on GCSE and IGCSE subjects.' },
-  { id: 'coding', title: 'Coding for young learners', category: 'Technology', description: 'Explore coding, web development and artificial intelligence.' },
+  { image: '/bg3-web.webp', id: 'academic-support', title: 'K-12 academic support', category: 'Academic support', description: 'Support in English, mathematics and science for primary and secondary learners.' },
+  { image: '/bg4-web.webp', id: 'exam-preparation', title: 'GCSE and IGCSE preparation', category: 'Exam preparation', description: 'Tutoring focused on GCSE and IGCSE subjects.' },
+  { image: '/bg2.jpg', id: 'coding', title: 'Coding for young learners', category: 'Technology', description: 'Explore coding, web development and artificial intelligence.' },
 ]
 export const publicNavigation = [
   { label: 'Home', href: '/' }, { label: 'About Us', href: '/about.html' },
-  { label: 'Programmes', href: '/catalog.html' }, { label: 'Services', href: '/services.html' },
+  { label: 'Programmes', href: '/catalog.html' }, { label: 'Courses', href: '/courses.html' },
   { label: 'Our Educators', href: '/educators.html' }, { label: 'Contact', href: '/contact.html' },
 ]
 export function filterProgrammes(items, search, category) {
