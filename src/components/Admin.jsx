@@ -1,71 +1,13 @@
+﻿import { useEffect, useState } from 'react'
 import PortalLayout from './layout/PortalLayout.jsx'
-import { adminStats, recentStudents } from '../modules/adminData.js';
-
-
+import { SkeletonLoader } from './common/Feedback.jsx'
+import { getAdminRecruitmentSummary, getRecentEnrolments } from '../services/adminReporting.js'
+import { getAdminCounts } from '../services/adminMetrics.js'
+const cards = [['learners','Visible learners','fa-users'],['instructors','Visible instructors','fa-chalkboard-user'],['courses','Visible courses','fa-book-open'],['enrolments','Visible enrolments','fa-graduation-cap']]
 export default function Admin() {
- return (
-
-    <PortalLayout role="admin" title="Overview Dashboard"><div className="admin-main">
-        <header className="admin-header">
-
-          <button className="btn-primary-sm">+ Create New Course</button>
-        </header>
-
-
-        <p className="sample-notice">Illustrative dashboard data; not live institutional records.</p>
-        <div className="admin-stats">
-          <div className="stat-box">
-            <i className="fas fa-users"></i>
-            <div>
-              <span className="label">Total Students</span>
-              <span className="value">{adminStats.totalStudents}</span>
-            </div>
-          </div>
-          <div className="stat-box">
-            <i className="fas fa-dollar-sign"></i>
-            <div>
-              <span className="label">Total Revenue</span>
-              <span className="value">{adminStats.revenue}</span>
-            </div>
-          </div>
-          <div className="stat-box warning">
-            <i className="fas fa-clock"></i>
-            <div>
-              <span className="label">Pending Enrollments</span>
-              <span className="value">{adminStats.pendingRequests}</span>
-            </div>
-          </div>
-        </div>
-
-
-        <section className="admin-table-section">
-          <h3>Recent Enrollments</h3>
-          <div className="admin-table-responsive">
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Student Name</th>
-                <th>Course</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {recentStudents.map(s => (
-                <tr key={s.id}>
-                  <td>#{s.id}</td>
-                  <td><strong>{s.name}</strong></td>
-                  <td>{s.course}</td>
-                  <td><span className={`status-pill ${s.status.toLowerCase()}`}>{s.status}</span></td>
-                  <td><button className="btn-edit">Manage</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          </div>
-        </section>
-      </div></PortalLayout>
-
- )
+ const [metrics, setMetrics] = useState(null)
+ const [pending, setPending] = useState({ status:'loading' })
+ const [recent, setRecent] = useState({ status:'loading' })
+ useEffect(() => { let active = true; getAdminCounts().then(data => { if (active) setMetrics(data) }); getAdminRecruitmentSummary().then(value => { if (active) setPending({status:'ready',value}) }).catch(() => { if (active) setPending({status:'error'}) }); getRecentEnrolments().then(value => { if (active) setRecent({status:'ready',value}) }).catch(() => { if (active) setRecent({status:'error'}) }); return () => { active = false } }, [])
+ return <PortalLayout role="admin" title="Administrator overview"><section className="admin-welcome"><div className="admin-welcome-copy"><span>ACADEMY WORKSPACE</span><h2>Welcome to your academy workspace.</h2><p>Manage your learning community from one place.</p></div><img src="/images/portal/admin-welcome.webp" alt="" /></section><p className="workspace-intro">Counts reflect records accessible to your account; access policies may limit results.</p><div className="workspace-metrics">{cards.map(([key,label,icon]) => <article className="workspace-metric" key={key}><i className={`fas ${icon}`} aria-hidden="true"></i><span>{label}</span>{metrics ? <><strong>{metrics[key] === null ? 'Unavailable' : metrics[key]}</strong>{metrics[key] === null && <p>Unable to load this metric.</p>}</> : <SkeletonLoader label={`Loading ${label}`} />}</article>)}<article className="workspace-metric"><i className="fas fa-user-clock" aria-hidden="true"></i><span>Visible pending applications</span>{pending.status === 'loading' ? <SkeletonLoader label="Loading applications" /> : <strong>{pending.status === 'error' ? 'Unavailable' : pending.value}</strong>}</article></div><div className="admin-panel-grid"><section className="workspace-panel"><h2>Recent enrolments</h2>{recent.status === 'loading' ? <SkeletonLoader label="Loading recent enrolments" /> : recent.status === 'error' ? <p role="alert">Recent enrolments are unavailable.</p> : recent.value.length ? <ul>{recent.value.map(item => <li key={item.id}>Course {item.course_id} &middot; {new Date(item.created_at).toLocaleDateString()}</li>)}</ul> : <p>No visible enrolments yet.</p>}</section><section className="workspace-panel"><h2>Recent activity</h2><p>Activity reporting is not available yet.</p></section></div><section className="workspace-panel"><h2>Quick actions</h2><a href="/dashboard.html?account=1">Account settings</a></section></PortalLayout>
 }

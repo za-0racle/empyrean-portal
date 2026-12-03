@@ -8,28 +8,15 @@ export default function Instructor({ user }) {
  const [loading, setLoading] = useState(true)
  const [busy, setBusy] = useState(false)
  const [message, setMessage] = useState('')
- useEffect(() => { let active = true; setLoading(true); getInstructorCourses(user.id).then(data => { if (active) setCourses(data) }).catch(() => { if (active) setMessage('Unable to load your courses. Please try again later.') }).finally(() => { if (active) setLoading(false) }); return () => { active = false } }, [user.id])
+ const [courseError, setCourseError] = useState(false)
+ useEffect(() => { let active = true; setLoading(true); getInstructorCourses(user.id).then(data => { if (active) setCourses(data) }).catch(() => { if (active) { setCourseError(true); setMessage('Unable to load your courses. Please try again later.') } }).finally(() => { if (active) setLoading(false) }); return () => { active = false } }, [user.id])
  async function submit(e) { e.preventDefault(); const form = e.currentTarget; const values = new FormData(form); setBusy(true); setMessage(''); try { await publishResource({ title: values.get('title'), url: values.get('url'), type: values.get('type'), courseId: values.get('course') }); setMessage('The material has been published.'); form.reset() } catch (error) { setMessage(error.message) } finally { setBusy(false) } }
  return (
 
     <PortalLayout role="instructor" title="Tutor Command Center"><div className="ins-main">
 
 
-        <p className="sample-notice">Illustrative overview data; not live institutional records.</p>
-        <div className="ins-stats">
-          <div className="ins-stat-card">
-            <span className="label">Total Students</span>
-            <span className="value">42</span>
-          </div>
-          <div className="ins-stat-card">
-            <span className="label">Avg. Student Mark</span>
-            <span className="value">84%</span>
-          </div>
-          <div className="ins-stat-card">
-            <span className="label">Pending Grades</span>
-            <span className="value">08</span>
-          </div>
-        </div>
+        <div className="workspace-metrics"><article className="workspace-metric"><span>Students</span><strong>Unavailable</strong><p>Live reporting is not yet connected.</p></article><article className="workspace-metric"><span>Assessments</span><strong>Unavailable</strong><p>Reporting is not yet connected.</p></article></div>
 
         <div className="ins-grid">
           
@@ -65,17 +52,14 @@ export default function Instructor({ user }) {
               </div>
 
               <Button type="submit" disabled={busy || loading || !courses.length} className="btn-portal-primary" style={{ marginTop: '10px' }}>
-                Publish to Student Dashboards
+                {busy ? 'Publishing...' : 'Publish to Student Dashboards'}
               </Button>
             </form>
           </section>
 
           <section className="ins-section">
             <h3>Course Overview</h3>
-            <div className="mini-course-card">
-              <h4>Coding for Kids</h4>
-              <div className="progress-bar-bg"><div className="progress-bar-fill" style={{ width: '65%' }}></div></div>
-            </div>
+            {loading ? <p role="status">Loading courses...</p> : courseError ? <p>Course information is unavailable.</p> : courses.length ? courses.map(course => <div className="mini-course-card" key={course.id}><h4>{course.title}</h4></div>) : <p>No courses are available to your account yet.</p>}
           </section>
         </div>
       </div></PortalLayout>

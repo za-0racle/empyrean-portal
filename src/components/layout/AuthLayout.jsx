@@ -1,4 +1,4 @@
 import BrandLogo from '../common/BrandLogo.jsx'
-export default function AuthLayout({ title, subtitle, children }) {
-  return <section className="auth-portal-wrapper"><div className="auth-card"><header className="auth-header"><BrandLogo className="auth-logo" /><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</header>{children}</div></section>
+export default function AuthLayout({ title, subtitle, children, illustration = '/images/auth-login.webp', headline = 'Every learning journey begins with possibility.', description = 'Explore, grow and connect with our learning community.', benefits = [] }) {
+ return <section className="auth-portal-wrapper"><div className={`auth-shell ${illustration.includes("portrait") ? "auth-shell-portrait" : ""}`}><aside className="auth-brand-panel"><img src={illustration} alt="" className="auth-illustration" /><div className="auth-brand-copy"><h2>{headline}</h2><p>{description}</p>{benefits.length > 0 && <ul>{benefits.map(item => <li key={item}>{item}</li>)}</ul>}<span>Sic Parvis Magna &mdash; Greatness from small beginnings.</span></div></aside><div className="auth-card"><header className="auth-header"><BrandLogo className="auth-logo" /><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</header>{children}<a className="auth-home-link" href="/">Back to website</a></div></div></section>
 }

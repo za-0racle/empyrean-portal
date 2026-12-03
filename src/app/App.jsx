@@ -6,6 +6,7 @@ import { LoadingIndicator, ErrorState } from '../components/common/Feedback.jsx'
 import Hero from '../components/Hero.jsx'
 import HomeSections from '../components/HomeSections.jsx'
 import Signup from '../components/Signup.jsx'
+import TutorApplication from '../components/TutorApplication.jsx'
 import Login from '../components/Login.jsx'
 import Catalog from '../components/Catalog.jsx'
 const Dashboard = lazy(() => import('../components/Dashboard.jsx'))
@@ -20,6 +21,7 @@ export default function App() {
   let page
   if (route === 'home') page = <><Hero /><HomeSections /></>
   else if (route === 'catalog') page = <Catalog />
+  else if (route === 'tutor-application') page = <TutorApplication />
   else if (route === 'signup') page = <Signup />
   else if (route === 'login') page = <Login />
   else if (['courses', 'about', 'services', 'centre', 'educators', 'admissions', 'contact', 'faq', 'privacy', 'terms'].includes(route)) page = <PublicPages page={route} />
@@ -32,5 +34,7 @@ export default function App() {
   else if (auth.profile.role === 'instructor') page = <Instructor user={auth.user} />
   else if (auth.profile.role === 'admin') page = <Admin user={auth.user} />
   else page = <Dashboard user={auth.user} />
-  return <PublicLayout user={auth.user}><Suspense fallback={<LoadingIndicator>Loading page...</LoadingIndicator>}>{page}</Suspense></PublicLayout>
+  const independent = ['portal', 'account', 'recovery', 'login', 'signup', 'tutor-application'].includes(route)
+  const content = <Suspense fallback={<LoadingIndicator>Loading page...</LoadingIndicator>}>{page}</Suspense>
+  return independent ? content : <PublicLayout user={auth.user}>{content}</PublicLayout>
 }

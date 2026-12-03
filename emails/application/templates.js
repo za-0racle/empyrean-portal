@@ -6,6 +6,11 @@ const templates = {
  course: ['A course has been assigned','A course has been assigned to your account. Sign in to view the details.','View your account'],
  instructor: ['Welcome to the instructor team','Your instructor onboarding information is available in your account.','Open your account'],
  learning: ['A learning update','There is a new update in your learning account.','Open your account'],
+ tutor_received: ['Tutor application received','Your tutor application has been received.','Visit our website'],
+ tutor_review: ['Tutor application under review','Your tutor application is under review.','Visit our website'],
+ tutor_information: ['Additional information requested','Please contact our team about your tutor application.','Visit our website'],
+ tutor_approved: ['Tutor application approved','Your tutor application has been approved.','Visit our website'],
+ tutor_unsuccessful: ['Tutor application update','We have an update about your tutor application. Please contact our team.','Visit our website'],
  admin: ['An update from Empyrean','There is an update for you in your Empyrean account.','Open your account'],
 }
 export function renderApplicationEmail(type, { name, actionUrl } = {}) {
