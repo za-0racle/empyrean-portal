@@ -12,7 +12,7 @@ const pages = {
   terms: { label: 'Terms', title: 'Terms and conditions', body: 'Our terms and conditions are being prepared. Please contact us for current information.' },
 }
 export default function PublicPages({ page }) {
-  if (page === 'contact') return <><section className="contact-page-intro"><div className="container"><span className="contact-intro-label">Connect with Empyrean</span><h1>Let's start a conversation.</h1><p>Wherever you are in your learning journey, our team is ready to listen.</p></div></section><Contact /></>
+  if (page === 'contact') return <><section className="contact-page-intro"><div className="container"><span className="contact-intro-label">Connect with Empyrean</span><h1>Let's start a conversation.</h1><p>Wherever you are in your learning journey, our team is ready to listen.</p></div></section><Contact /><Faq /></>
   if (page === 'faq') return <><section className="public-section"><div className="container"><h1>Frequently asked questions</h1></div></section><Faq heading="Questions about learning" /></>
   const info = pages[page]
   if (!info) return null
