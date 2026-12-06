@@ -1,5 +1,5 @@
 ﻿import { supabase } from '../lib/supabase.js'
-const editable = ['contact_email','telephone','country','time_zone','highest_qualification','teaching_experience','specialization','subjects','curriculum_experience','preferred_age_groups','availability','teaching_arrangements','declaration_acknowledged']
+const editable = ['applicant_full_name','professional_biography','relevant_certifications','available_days','available_hours','contact_email','telephone','country','time_zone','highest_qualification','teaching_experience','specialization','subjects','curriculum_experience','preferred_age_groups','availability','teaching_arrangements','declaration_acknowledged']
 function fields(input) { return Object.fromEntries(editable.filter(key => input[key] !== undefined).map(key => [key,input[key]])) }
 export async function getTutorApplications(client = supabase) {
  const { data, error } = await client.from('tutor_applications').select('*').order('created_at',{ascending:false})

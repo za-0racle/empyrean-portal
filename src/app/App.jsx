@@ -7,6 +7,7 @@ import Hero from '../components/Hero.jsx'
 import HomeSections from '../components/HomeSections.jsx'
 import Signup from '../components/Signup.jsx'
 import TutorApplication from '../components/TutorApplication.jsx'
+import ApplicantWorkspace from '../components/ApplicantWorkspace.jsx'
 import Login from '../components/Login.jsx'
 import Catalog from '../components/Catalog.jsx'
 const Dashboard = lazy(() => import('../components/Dashboard.jsx'))
@@ -31,8 +32,9 @@ export default function App() {
   else if (auth.status === 'error') page = <ErrorState message={auth.error} onRetry={auth.refreshProfile} />
   else if (!auth.user) page = <Login />
   else if (route === 'account') page = <Account user={auth.user} />
-  else if (auth.profile.role === 'instructor') page = <Instructor user={auth.user} />
-  else if (auth.profile.role === 'admin') page = <Admin user={auth.user} />
+  else if (auth.profile.workspace === 'applicant') page = <ApplicantWorkspace key={auth.user.id} user={auth.user} />
+  else if (auth.profile.workspace === 'instructor') page = <Instructor user={auth.user} />
+  else if (auth.profile.workspace === 'admin') page = <Admin user={auth.user} />
   else page = <Dashboard user={auth.user} />
   const independent = ['portal', 'account', 'recovery', 'login', 'signup', 'tutor-application'].includes(route)
   const content = <Suspense fallback={<LoadingIndicator>Loading page...</LoadingIndicator>}>{page}</Suspense>

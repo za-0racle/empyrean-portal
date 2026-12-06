@@ -33,3 +33,13 @@ test('hosted assets preserve exact public URLs and Supabase templates use shared
   assert.ok(!html.includes(emailAssets.decorations))
  }
 })
+
+test('application notifications direct replies to the appropriate mailbox', async () => {
+ const { applicationReplyTo } = await import('../src/config/emailAddresses.js')
+ assert.equal(applicationReplyTo('welcome'), 'hello@empyreanglobalacademy.com')
+ assert.equal(applicationReplyTo('admissions'), 'contact@empyreanglobalacademy.com')
+ assert.equal(applicationReplyTo('tutor_received'), 'admin@empyreanglobalacademy.com')
+ let payload
+ await sendTransactionalEmail({to:'test@example.com',type:'tutor_received',data,eventId:'event-123'}, {apiKey:'test-key',from:'Example <sender@example.com>',fetchImpl:async (_url, options)=> {payload=JSON.parse(options.body);return {ok:true,json:async()=>({id:'example'})}}})
+ assert.equal(payload.reply_to,'admin@empyreanglobalacademy.com')
+})

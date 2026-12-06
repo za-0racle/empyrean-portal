@@ -1,0 +1,12 @@
+﻿# Incremental production integration sequence
+
+Each batch requires project identity confirmation, current-object inventory, appropriate recoverable backup, a reviewed exact change and separate owner approval before production execution. Verification should be read-only unless separately authorized synthetic accounts are used. Preserve migration history until separately reconciled.
+
+1. **Security mitigation:** `batch-1/01-proposed-mitigation.sql`. Prerequisites, effects, verification and recovery are in `batch-1/README.md`. Preserves the existing admin branches but does not certify their security.
+2. **Identity, feedback and draft fields:** adapt `202612050001`, `202612050002` and the additive field changes from `202612050003` to the real schema. Prerequisite: batch 1 and recovery plan; verify signup, RLS and grants. Recover with a reviewed forward patch restoring the previous function or grants, preserving created user data.
+3. **Media:** private buckets, verified metadata and controlled processing. Prerequisite: authenticated server, safe staged upload, processing, transaction and cleanup adapters; do not grant client write access. Verify ownership, processing and signed URLs. Recovery must retain objects and records and disable collection before corrective changes.
+4. **Documents:** PDF inspection, malware scanning, quarantine, metadata and cleanup. Prerequisite: verified scanner and isolated processing with fail-closed operation. Verify rejected/unscanned documents cannot satisfy requirements; stop collection and preserve quarantine for recovery.
+5. **Declarations and submission:** versioned immutable signed declarations, server-side authoritative validation and transactional submission. Prerequisite: verified media and document processing. Verify concurrency and no stale signatures. Disable submission and preserve audit records during recovery.
+6. **Administrator review and activation:** secure review, decision and instructor activation. Prerequisite: batches 1–5 and role/authorization review. Verify admin and non-admin boundaries with authorized synthetic accounts. Disable affected transition on failure and preserve audit history.
+
+No batch has been executed by this document. Existing first-three migration object presence is not full equivalence; constraints, indexes, privileges, function definitions and history need targeted reconciliation before batch 2.

@@ -7,5 +7,5 @@ export function createInquiry({ name, email, programme, message, channel }) {
   const selection = selectedProgramme(programme)
   if (!selection || !['Email', 'WhatsApp'].includes(channel)) throw new Error('Choose a programme and contact method.')
   const body = `Hello, I would like to enquire about Empyrean.\n\nName: ${person}\nEmail: ${address}\nProgramme: ${selection.title}\n\nMessage: ${String(message || '').trim() || 'Not provided'}`
-  return { body, url: channel === 'Email' ? `mailto:${contact.email}?subject=${encodeURIComponent('Programme enquiry')}&body=${encodeURIComponent(body)}` : `${contact.whatsapp}?text=${encodeURIComponent(body)}` }
+  return { body, url: channel === 'Email' ? `mailto:${contact.enquiriesEmail}?subject=${encodeURIComponent('Programme enquiry')}&body=${encodeURIComponent(body)}` : `${contact.whatsapp}?text=${encodeURIComponent(body)}` }
 }

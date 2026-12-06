@@ -15,7 +15,7 @@ export function setupFooter() {
             </div>
             <p class="footer-motto">"Sic Parvis Magna"<br>Greatness from small beginnings.</p>
             <div class="footer-contact-main">
-              <a href="mailto:admin@empyreanedu.com"><i class="fas fa-envelope"></i> admin@empyreanedu.com</a>
+              <a href="mailto:hello@empyreanglobalacademy.com"><i class="fas fa-envelope"></i> hello@empyreanglobalacademy.com</a>
               <a href="tel:+2348106035676"><i class="fas fa-phone"></i> +234 810 603 5676</a>
             </div>
           </div>

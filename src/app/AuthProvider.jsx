@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
-import { getProfile } from '../services/profiles.js'
+import { resolveWorkspace } from '../services/workspaceResolution.js'
 import { createAuthController } from './authController.js'
 
 const AuthContext = createContext(null)
@@ -8,7 +8,7 @@ export function AuthProvider({ children }) {
   const [state, setState] = useState({ status: 'loading', user: null, session: null, profile: null, error: null })
   const controller = useRef(null)
   useEffect(() => {
-    const current = createAuthController(getProfile, setState)
+    const current = createAuthController(resolveWorkspace, setState)
     controller.current = current
     const timers = new Set()
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {

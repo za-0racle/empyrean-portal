@@ -685,3 +685,24 @@ img, video { max-width: 100%; }
 .admin-welcome img { display: block; flex: 0 1 300px; width: min(35%,300px); max-height: 145px; object-fit: contain; border-radius: .75rem; }
 @media (max-width: 768px) { .auth-shell-portrait .auth-brand-panel { position: static; border-radius: 0; } .auth-shell-portrait .auth-illustration { max-height: 210px; object-fit: contain; } .admin-welcome { min-height: 0; } .admin-welcome img { width: 34%; } }
 @media (max-width: 420px) { .admin-welcome { padding: 1rem; gap: .5rem; } .admin-welcome img { width: 30%; } }
+
+.applicant-workspace { display: grid; gap: 1.25rem; max-width: 1100px; }
+.applicant-workspace .workspace-panel { padding: clamp(1.25rem, 3vw, 2rem); }
+.applicant-workspace progress { width: min(100%, 28rem); accent-color: #5143df; }
+.applicant-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.applicant-form input { width: 100%; border: 1px solid #c8d5ef; border-radius: .7rem; padding: .8rem; background: #f8faff; color: #12245c; }
+.applicant-form button { justify-self: start; }
+@media (max-width: 640px) { .applicant-form { grid-template-columns: 1fr; } }
+.capture-panel { margin: 1.25rem 0; padding: 1.25rem; background: #f4f5ff; border-radius: 1rem; }
+.capture-panel button, .application-step-actions button, .capture-file { display: inline-block; margin: .35rem; padding: .65rem 1rem; border: 1px solid #7467e8; border-radius: .65rem; color: #302696; background: white; cursor: pointer; }
+.capture-file input { display: block; max-width: 100%; margin-top: .5rem; }
+.passport-camera { position: relative; width: min(100%, 18rem); aspect-ratio: 3 / 4; background: #101d50; overflow: hidden; border-radius: 1rem; }
+.passport-camera video { width: 100%; height: 100%; object-fit: cover; }
+.passport-camera span { position: absolute; inset: 12% 22% 20%; border: 2px dashed white; border-radius: 48%; pointer-events: none; }
+.passport-preview { display: block; max-width: min(100%, 15rem); max-height: 20rem; object-fit: contain; margin: 1rem 0; }
+.signature-canvas { display: block; width: min(100%, 32rem); height: 11rem; border: 1px solid #b7c5e6; border-bottom: 2px solid #142456; border-radius: .5rem; background: white; touch-action: none; }
+.signature-preview { display: block; max-width: min(100%, 24rem); max-height: 10rem; background: white; }
+.application-step-actions { display: flex; flex-wrap: wrap; align-items: center; margin-top: 1rem; }
+.passport-editor { width: min(100%, 15rem); aspect-ratio: 3 / 4; overflow: hidden; background: #edf2ff; border-radius: .8rem; margin: 1rem 0; display: grid; place-items: center; }
+.passport-editor img { width: 100%; height: 100%; object-fit: cover; }
+.capture-panel > div > label { display: block; margin: .5rem 0; }
