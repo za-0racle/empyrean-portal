@@ -22,7 +22,7 @@ export default function Instructor({ user }) {
           
           <section className="ins-section">
             <h3><i className="fas fa-upload"></i> Quick Resource Upload</h3>
-            <p style={{ marginBottom: '20px', color: '#64748b', fontSize: '0.9rem' }}>Publish links and materials to students enrolled in your courses.</p>
+            <p style={{ marginBottom: '20px', color: '#64748b', fontSize: '0.9rem' }}>Publish links and materials to students enrolled in your courses. YouTube links can be played in the learner dashboard; unlisted videos are not private access control.</p>
             
             {message && <p role="status" className="auth-message">{message}</p>}
             <form id="resource-form" onSubmit={submit} className="resource-upload-form">
