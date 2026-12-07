@@ -715,3 +715,5 @@ img, video { max-width: 100%; }
 .recorded-lesson summary { cursor: pointer; color: #243b9b; font-weight: 700; }
 .recorded-lesson-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: .75rem; }
 .recorded-lesson-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: .5rem; }
+.footer .footer-socials a.social-icon { cursor: pointer; }
+.footer .footer-socials a.social-icon:focus-visible { outline: 3px solid #3f2dcc; outline-offset: 3px; }
